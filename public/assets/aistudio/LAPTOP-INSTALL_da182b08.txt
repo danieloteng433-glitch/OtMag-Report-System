@@ -1,0 +1,89 @@
+OTMAG REPORT CARD SYSTEM — STANDALONE DESKTOP & LAPTOP INSTALL
+
+This installer works on all versions of Windows (Windows 7, 8, 8.1, 10, and 11 —
+32-bit and 64-bit), with both Windows PowerShell 5.1 and PowerShell 7 (pwsh),
+whether run normally or via "Run as administrator". No administrator access or
+internet connection is required to install or run report cards and offline lesson notes.
+
+1. Copy or extract the 'Class Report Card Studio Setup' folder onto your Desktop.
+2. Open the 'Class Report Card Studio Setup' folder.
+3. Double-click Install-StudentReportCard.bat and wait for the success message.
+4. Open 'OtMag REPORT CARD SYSTEM' from the Desktop or Start menu.
+
+How Standalone Mode + Offline & Online Work:
+- Installs a standalone desktop launcher ('OtMag REPORT CARD SYSTEM.exe') and
+  icon on Drive C under your user folder:
+  C:\Users\<YourName>\Class Report Card Studio.
+- Opens in its own dedicated desktop window with NO browser tabs or address bar,
+  using its own isolated local storage folder (independent of your web browser).
+- OFFLINE: Report cards, grading, student photos, background remover, exports,
+  and built-in lesson/teaching notes work 100% offline with zero console errors.
+- ONLINE: Opens on http://localhost for Firebase Cloud Sync (portal accounts,
+  lesson notes, exercises) and supports online Gemini lesson notes, TLMs,
+  and AI background removal automatically with no extra setup.
+  If needed on remote PCs, paste your live app link under Portal Server Web Address.
+
+Data & Backups:
+- When you install or update, existing data entered in a previous version or
+  location is preserved and backed up inside C:\Users\<YourName>\Class Report Card Studio
+  so previously entered student names, scores, photos, and notes are never lost,
+  while initial seed metadata (such as updated curriculum data) upgrades cleanly.
+- Student lists, photos, scores, attendance, and lesson notes are saved safely
+  in the app's dedicated local profile on this computer.
+- Use 'Download backup' regularly to export a JSON backup file, and
+  'Restore backup' to move data between computers.
+- Use 'Switch to dark mode' / 'Switch to white mode' in the top toolbar.
+  Printed reports always retain a clean white A4 layout.
+
+Cloud Sync Sign-In Fix:
+- Pre-configures the isolated desktop AppProfile to allow Google Cloud Sync
+  sign-in pop-ups for http://localhost (ports 45821-45860) and the portal bridge.
+- Eliminates delayed post-await pop-up calls that triggered auth/popup-blocked.
+- If the hosted portal bridge cannot be reached, clicking Cloud Sync a second
+  time opens Google sign-in directly inside a fresh click gesture.
+- Automatically clears the old stale Portal Server URL
+  (dntkpz7g7u2mivxukh6qha-738927929253) from saved desktop storage.
+- Raises online connectivity probe timeouts (10s / 8s) so slower mobile
+  connections are not falsely stuck in Offline Mode.
+
+- Direct Firebase Google sign-in fix (HTTP 404 bridge fix): On the desktop app,
+  Cloud Sync now signs in directly with Firebase (brave-snowfall-k6t0w.firebaseapp.com)
+  instead of opening the dead 404 ?otmagCloudAuthBridge=1 preview popup first.
+- Dead preview URL cleanup: All three stale 404 preview URLs
+  (rnpfoq4pprm3cfcr6hgaoj-716833510033, 26kcsn2feflclfd45m73ud-716833510033,
+  and dntkpz7g7u2mivxukh6qha-738927929253) are automatically ignored and removed
+  from localStorage, window globals, and otmag-initial-data.json.
+
+- Final Report Card 50% / 50% summary format: Class Score is weighted 50%
+  and Exams Score is weighted 50%. The report summary displays three fields
+  (Class Score, Exams Score, and Position), with Class Score and Exams Score
+  calculated dynamically from the student's actual entered scores as
+  score/maximum (for example 108/150).
+- Final Report Card ordinal-only Position format: Class and subject positions
+  now display only the learner's rank (for example 1st instead of 1st of 25).
+- Final Report Card Total enrollment field: Shows total class enrollment in
+  the top learner details grid (not inside the subject marks table).
+
+Desktop Cloud Sync & Internet Connectivity Setup (Step-by-Step):
+- The standalone desktop app now uses Firestore automatic long-polling fallback,
+  an HTTPS connectivity fallback probe, and a 5-minute server keep-alive so
+  antivirus/proxies and Google sign-in pop-ups do not falsely drop into Offline
+  Mode or shut down http://localhost mid-login.
+- IMPORTANT: Direct Google Cloud Sync on the installed desktop app requires
+  one-time setup inside your Firebase project (brave-snowfall-k6t0w):
+  1. Go to https://console.firebase.google.com/ and open project brave-snowfall-k6t0w.
+  2. Click Build > Authentication > Settings > Authorized domains.
+  3. Click Add domain, type localhost, and click Add (also add your live
+     ais-pre-...run.app domain if using the web app).
+  4. Under Authentication > Sign-in method, confirm Google is Enabled.
+  5. Reopen OtMag REPORT CARD SYSTEM from your Desktop shortcut (must open on
+     http://localhost:45821-45860, NOT file:///) and click Connect Cloud Sync.
+- If a teacher PC still cannot connect:
+  - Check Windows Date & Time (set to automatic — wrong clock breaks HTTPS/Auth).
+  - Allow OtMag REPORT CARD SYSTEM.exe through Windows Firewall / antivirus.
+  - Ensure your network allows *.googleapis.com, *.firebaseapp.com, and
+    accounts.google.com on port 443.
+- Optional Portal Server (/api/* features like Gemini AI notes and TLMs):
+  - Publish the web app so its https://ais-pre-...run.app URL returns online
+    (currently 404 when unpublished), then paste that URL under Portal Server
+    Web Address inside the desktop app.

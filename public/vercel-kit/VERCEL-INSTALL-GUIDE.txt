@@ -1,0 +1,36 @@
+OTMAG REPORT CARD SYSTEM — ADD INSTALLER TO ot-mag.vercel.app
+
+This kit adds one-click app installation to https://ot-mag.vercel.app for:
+- Android phones & tablets (Chrome, Edge, Samsung Internet)
+- iPhone & iPad (Safari -> Share -> Add to Home Screen)
+- Windows, macOS & Linux laptops (Chrome / Edge desktop app install)
+- Optional offline Windows desktop setup (Class-Report-Card-Studio-Setup.zip)
+
+HOW TO ADD TO YOUR ot-mag.vercel.app REPOSITORY:
+
+1. Copy these files into your project's public/ folder:
+   - manifest.webmanifest
+   - sw.js
+   - pwa-192x192.png
+   - pwa-512x512.png
+   - pwa-maskable-512x512.png
+   - apple-touch-icon.png
+   - icon.svg
+
+2. Copy vercel.json into the ROOT of your project repository (next to package.json).
+   If you already have a vercel.json, merge the "headers" and "rewrites" sections.
+
+3. Open your app's index.html and paste the tags from install-snippet.html:
+   - Part 1 inside <head>
+   - Part 2 just before </body>
+
+4. (Optional) Also offer the standalone Windows desktop installer ZIP from
+   public/desktop-setup/ if teachers want the offline .exe desktop shortcut.
+
+5. Commit, push to GitHub, and let Vercel redeploy https://ot-mag.vercel.app.
+
+HOW TEACHERS INSTALL AFTER DEPLOY:
+- Android phone: Open https://ot-mag.vercel.app in Chrome -> tap "Install OtMag App".
+- iPhone / iPad: Open https://ot-mag.vercel.app in Safari -> tap Share -> Add to Home Screen.
+- Windows / Mac laptop: Open https://ot-mag.vercel.app in Chrome or Edge -> click "Install OtMag App"
+  (or download the standalone Windows ZIP installer for Windows 7/8/10/11).

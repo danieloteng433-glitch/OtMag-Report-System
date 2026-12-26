@@ -1,0 +1,84 @@
+<!-- 1. Paste inside <head> of your index.html on ot-mag.vercel.app -->
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#065f46" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="OtMag" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+<!-- 2. Paste just before </body> of your index.html on ot-mag.vercel.app -->
+<button
+  id="otmag-install-btn"
+  type="button"
+  hidden
+  style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#065f46;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 6px 20px rgba(6,95,70,.28);cursor:pointer;"
+>
+  Install OtMag App
+</button>
+<script>
+  (function () {
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      });
+    }
+
+    var isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    if (isStandalone) return;
+
+    var btn = document.getElementById('otmag-install-btn');
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      if (btn) {
+        btn.textContent = 'Install OtMag App';
+        btn.hidden = false;
+      }
+    });
+
+    if (isIOS && btn) {
+      btn.textContent = 'Install on iPhone';
+      btn.hidden = false;
+    }
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (choice) {
+            if (choice.outcome === 'accepted') btn.hidden = true;
+            deferredPrompt = null;
+          });
+        } else if (isIOS) {
+          var existing = document.getElementById('otmag-ios-tip');
+          if (existing) return;
+          var tip = document.createElement('div');
+          tip.id = 'otmag-ios-tip';
+          tip.setAttribute('role', 'dialog');
+          tip.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;';
+          tip.innerHTML = '<div style="max-width:340px;width:100%;background:#fff;color:#0f172a;border-radius:12px;padding:20px;font:14px/1.5 system-ui,-apple-system,sans-serif;">'
+            + '<h3 style="margin:0 0 8px;font-size:16px;font-weight:700;">Install OtMag on iPhone / iPad</h3>'
+            + '<p style="margin:0 0 16px;color:#334155;">1. Tap the <strong>Share</strong> icon in Safari.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> to install.</p>'
+            + '<button type="button" id="otmag-ios-close" style="width:100%;border:0;border-radius:8px;padding:10px;background:#065f46;color:#fff;font-weight:600;cursor:pointer;">Got it</button>'
+            + '</div>';
+          document.body.appendChild(tip);
+          document.getElementById('otmag-ios-close').addEventListener('click', function () {
+            tip.remove();
+          });
+        }
+      });
+    }
+
+    window.addEventListener('appinstalled', function () {
+      if (btn) btn.hidden = true;
+      deferredPrompt = null;
+    });
+  })();
+</script>
